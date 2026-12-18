@@ -5,6 +5,7 @@ from django.http import JsonResponse
 from django.urls import path
 from django.views.generic import RedirectView
 
+from apps.alarms.api import open_alarms
 from apps.notifications.discord_interactions import interactions
 from apps.notifications.whatsapp_webhook import whatsapp_webhook
 
@@ -25,6 +26,7 @@ urlpatterns = [
     path("", RedirectView.as_view(url="/admin/", permanent=False)),
     path("admin/", admin.site.urls),
     path("health/", health, name="health"),
+    path("api/alarms/open/", open_alarms, name="api-open-alarms"),
     path("discord/interactions/", interactions, name="discord-interactions"),
     path("whatsapp/webhook/", whatsapp_webhook, name="whatsapp-webhook"),
 ]
