@@ -56,6 +56,7 @@ Llaves del `.env` (nunca commitear):
 | `WHATSAPP_VERIFY_TOKEN` | Token elegido para verificar el webhook |
 | `WHATSAPP_APP_SECRET` | App Secret de Meta para validar firmas entrantes |
 | `WHATSAPP_API_VERSION` | Opcional, default `v23.0` |
+| `ALARMS_API_TOKEN` | Token que otros sistemas envían para leer `/api/alarms/open/`; vacío = endpoint cerrado |
 | `DATABASE_URL` | opcional, default postgres local |
 | `REDIS_URL` | opcional, default redis local |
 
@@ -98,6 +99,12 @@ Llaves del `.env` (nunca commitear):
   el dispatcher y `check_sla` filtran igual. Si la API degrada una minigranja, la
   fila se conserva con `is_minifarm=False` (no se pierde su histórico), deja de
   alarmar y queda un WARNING en el log.
+- **API de lectura para otros sistemas**: `GET /api/alarms/open/` con
+  `Authorization: Token <ALARMS_API_TOKEN>` devuelve las alarmas sin resolver
+  de las minigranjas (sin el breach de SLA), con proyecto (`external_id`),
+  regla, severidad, estado, componente y la evidencia en una línea. Sin token
+  configurado responde 403. La usa la plataforma de Operaciones (pestaña
+  Alarmas del monitoreo central).
 - Umbrales COX: defaults en el catálogo (admin → Alarm rules); override por
   proyecto en Rule configs.
 - Mantenimientos programados (excluyen alarmas): admin → Maintenance windows.

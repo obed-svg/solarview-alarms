@@ -108,6 +108,9 @@ DISCORD_PUBLIC_KEY = env("discord_public_key", default="")
 DISCORD_GUILD_ID = env("discord_guild_id", default="")
 WEBHOOK_DISCORD = env("webhook_discord", default="")
 
+# Token que deben enviar otros sistemas para leer /api/alarms/open/
+ALARMS_API_TOKEN = env("ALARMS_API_TOKEN", default="")
+
 # WhatsApp Cloud API / Groups API
 WHATSAPP_API_VERSION = env("WHATSAPP_API_VERSION", default="v23.0")
 WHATSAPP_PHONE_NUMBER_ID = env("WHATSAPP_PHONE_NUMBER_ID", default="")
